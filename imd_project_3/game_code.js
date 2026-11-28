@@ -20,6 +20,7 @@ let spawnZone = 90;
 let minSpawnY = gameHeight - spawnZone;
 
 let score = 0
+let bullets = 3
 
 window.onload = function() {
     setTimeout(addBugs, 10);
@@ -37,13 +38,13 @@ function addBugs() {
         bugImage.draggable = false;
         bugImage.style.position = "absolute";
         // Bug Shooting
-        bugImage.onclick = function() {
+        bugImage.onpointerdown = function() {
             if (bug.image.src.includes(bugImageTypes[0])) {
             score += 100;
-            }
+            } 
             if (bug.image.src.includes(bugImageTypes[1])) {
             score += 200;
-            }
+            } 
             if (bug.image.src.includes(bugImageTypes[2])) {
             score += 300;
             }
@@ -62,7 +63,7 @@ function addBugs() {
         setTimeout(function() {
         addBugs();
         }, 10);
-        }
+        } 
         document.body.appendChild(bugImage);
         
         // Bug Spawning Position
@@ -144,3 +145,24 @@ function randomDirection() {
 function randomVelocity() {
     return Math.floor(Math.random() * 9) + 5;
 }
+
+// Shooting
+canvas.onpointerdown = function() {
+    bullets -= 1;
+    document.getElementById("bullets").innerHTML = bullets;
+    if (bullets <= 0) {
+        
+    }
+}
+
+// setupUI() {
+//     document.getElementById("playBtn").onclick = () => this.startGame();
+// }
+
+// hideAllPanels() {
+//     document.querySelectorAll(".ui-panel").forEach(p => p.classList.remove("active"));
+// }
+
+// startGame() {
+//     this.hideAllPanels();
+// }

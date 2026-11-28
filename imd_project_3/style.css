@@ -19,6 +19,11 @@ body {
     position: absolute;
 }
 
+.bullets {
+    position: absolute;
+    top: 25px;
+}
+
 .wheat {
     z-index: 1;
     position: absolute;
@@ -26,4 +31,15 @@ body {
     height: 130px;
     width: 850px;
     top: 470px;
+}
+
+.ui-panel {
+    position: absolute;
+    background: rgb(179, 79, 179);
+    z-index: 5;
+    display: none;
+}
+
+.ui-panel.active {
+    display: block;
 }
