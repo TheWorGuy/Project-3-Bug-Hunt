@@ -228,7 +228,7 @@ function roundCheck() {
                 round += 1;
                 bugsLeft = 10;
                 bugsShot = 0;
-                minBugsHidden += 1;
+                minBugsHidden += 0.5;
                 if (Number.isInteger(minBugsHidden)) {
                     minBugs += 1;
                     weevilVelocityX += 2;
