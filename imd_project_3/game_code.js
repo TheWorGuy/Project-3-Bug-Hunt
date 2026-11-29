@@ -1,5 +1,6 @@
-let bugs;
+let bugs = [];
 let bugCount = 1;
+let bugTypesActivate = 1;
 let bugImageTypes = [
     "images/weevil.gif",
     "images/fly.gif",
@@ -10,7 +11,8 @@ let bugHeight = 90;
 let weevilVelocityX = 5;
 let weevilVelocityY = 5;
 let flyVelocityX = 7;
-let flyVelocityY = 5;
+let flyVelocityY = 3;
+let mothVelocitySpeed = 5;
 let mothVelocityX = randomVelocity();
 let mothVelocityY = randomVelocity();
 
@@ -21,16 +23,22 @@ let minSpawnY = gameHeight - spawnZone;
 
 let score = 0
 let bullets = 3
+let bugsShot = 0
+let bugsLeft = 10
+let round = 1
+let minBugs = 4
+let minBugsHidden = 4
+
+let resetTimer;
 
 window.onload = function() {
-    setTimeout(addBugs, 10);
+    setTimeout(addBugs, 1000);
     setInterval(moveBugs, 1000/60);
 }
 
 function addBugs() {
-    bugs = [];
     for (let i = 0; i < bugCount; i++) {
-        let bugImageType = bugImageTypes[Math.floor(Math.random()*3)];
+        let bugImageType = bugImageTypes[Math.floor(Math.random()*bugTypesActivate)];
         let bugImage = document.createElement("img");
         bugImage.src = bugImageType;
         bugImage.width = bugWidth;
@@ -48,8 +56,14 @@ function addBugs() {
             if (bug.image.src.includes(bugImageTypes[2])) {
             score += 300;
             }
+            bullets = 3;
+            bugsShot += 1;
+            bugsLeft -= 1;
             
             document.getElementById("score").innerHTML = score;
+            document.getElementById("bugsShot").innerHTML = bugsShot;
+            document.getElementById("bugsLeft").innerHTML = bugsLeft;
+            document.getElementById("bullets").innerHTML = bullets;
             document.body.removeChild(this);
             let remainingBugs = [];
             for (let i = 0; i < bugs.length; i++) {
@@ -60,9 +74,10 @@ function addBugs() {
             bugs = remainingBugs;
 
         // Respawn Bug Time
+        clearTimeout(resetTimer);
         setTimeout(function() {
         addBugs();
-        }, 10);
+        }, 1000);
         } 
         document.body.appendChild(bugImage);
         
@@ -99,6 +114,18 @@ function addBugs() {
         }
         
         bugs.push(bug);
+    }
+
+    bugTimer();
+
+    if (minBugs >= 4) {
+        bugTypesActivate = 1;
+    }
+    if (minBugs >= 5) {
+        bugTypesActivate = 2;
+    }
+    if (minBugs >= 6) {
+        bugTypesActivate = 3;
     }
 }
 
@@ -143,16 +170,110 @@ function randomDirection() {
 
 // Moth Spawning Velocity
 function randomVelocity() {
-    return Math.floor(Math.random() * 9) + 5;
+    return Math.floor(Math.random() * 9) + mothVelocitySpeed;
+}
+
+// Time Limit
+function bugTimer() {
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function() {
+        clearBugs();
+        bugsLeft -= 1;
+        document.getElementById("bugsLeft").innerHTML = bugsLeft;
+        resetTimer = setTimeout(function() {
+            addBugs();
+            bullets = 3;
+            document.getElementById("bullets").innerHTML = bullets;
+        }, 1000);
+        roundCheck();
+    }, 5000);
 }
 
 // Shooting
 canvas.onpointerdown = function() {
     bullets -= 1;
-    document.getElementById("bullets").innerHTML = bullets;
     if (bullets <= 0) {
-        
+        clearTimeout(resetTimer);
+        clearBugs();
+        setTimeout(function() {
+            clearTimeout(resetTimer);
+            bugsLeft -= 1;
+            document.getElementById("bugsLeft").innerHTML = bugsLeft;
+            addBugs();
+            bullets = 3;
+            document.getElementById("bullets").innerHTML = bullets;
+        }, 1000);
     }
+    document.getElementById("bullets").innerHTML = bullets;
+}
+
+function clearBugs() {
+    for (let i = 0; i < bugs.length; i++) {
+        document.body.removeChild(bugs[i].image);
+    }
+    bugs = [];
+}
+
+// Round Mechanic
+
+document.onpointerdown = function() {
+    roundCheck();
+}
+
+function roundCheck() {
+    if (bugsLeft <= 0) {
+        if (bugsShot >= minBugs) {
+            alert("yippee");
+            setTimeout(function() {
+                round += 1;
+                bugsLeft = 10;
+                bugsShot = 0;
+                minBugsHidden += 1;
+                if (Number.isInteger(minBugsHidden)) {
+                    minBugs += 1;
+                    weevilVelocityX += 2;
+                    weevilVelocityY += 2;
+                    flyVelocityX += 2;
+                    flyVelocityY += 1;
+                    mothVelocitySpeed += 2;
+                }
+                document.getElementById("bugsLeft").innerHTML = bugsLeft;
+                document.getElementById("bugsShot").innerHTML = bugsShot;
+                document.getElementById("round").innerHTML = round;
+                document.getElementById("minBugs").innerHTML = minBugs;
+            }, 1000);
+        } else {
+            round = 1;
+            score = 0;
+            bugsLeft = 10;
+            bugsShot = 0;
+            minBugs = 4;
+            minBugsHidden = 4;
+            weevilVelocityX = 5;
+            weevilVelocityY = 5;
+            flyVelocityX = 7;
+            flyVelocityY = 3;
+            mothVelocitySpeed = 5;
+            alert("you suck");
+            document.getElementById("round").innerHTML = round;
+            document.getElementById("score").innerHTML = score;
+            document.getElementById("bugsLeft").innerHTML = bugsLeft;
+            document.getElementById("bugsShot").innerHTML = bugsShot;
+            document.getElementById("minBugs").innerHTML = minBugs;
+        }
+    }
+    if (minBugsHidden >= 9) {
+        setTimeout(function() {
+            minBugs = 9;
+            weevilVelocityX = 15;
+            weevilVelocityY = 15;
+            flyVelocityX = 17;
+            flyVelocityY = 8;
+            mothVelocitySpeed = 15;
+        document.getElementById("minBugs").innerHTML = minBugs;
+        }, 1000);
+    }
+    
 }
 
 // setupUI() {
