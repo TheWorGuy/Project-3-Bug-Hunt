@@ -1,3 +1,5 @@
+
+// Variable Initalizing
 let bugs = [];
 let bugCount = 1;
 let bugTypesActivate = 1;
