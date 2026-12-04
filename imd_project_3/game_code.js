@@ -7,9 +7,10 @@ let bugImageTypes = [
     "images/weevil.gif",
     "images/fly.gif",
     "images/moth.gif",
-]
-let bugWidth = 90;
-let bugHeight = 90;
+];
+const bugSplat = ["images/splat.png",];
+let bugWidth = 110;
+let bugHeight = 110;
 let weevilVelocityX = 5;
 let weevilVelocityY = 5;
 let flyVelocityX = 7;
@@ -20,7 +21,7 @@ let mothVelocityY = randomVelocity();
 
 let gameWidth = canvas.width;
 let gameHeight = canvas.height;
-let spawnZone = 90;
+let spawnZone = 110;
 let minSpawnY = gameHeight - spawnZone;
 
 let score = 0
@@ -49,6 +50,7 @@ function addBugs() {
         bugImage.style.position = "absolute";
         // Bug Shooting
         bugImage.onpointerdown = function() {
+            bugSplatter ();
             if (bug.image.src.includes(bugImageTypes[0])) {
             score += 100;
             } 
@@ -158,6 +160,14 @@ function moveBugs() {
         }
     }
     
+}
+
+// Bug Splatter
+function bugSplatter() {
+    bugSplat.src = "images/splat.png";
+    bugSplat.width = 110;
+    bugSplat.height = 110;
+    let bugSplat = document.createElement("img");
 }
 
 // Bug Spawning Position

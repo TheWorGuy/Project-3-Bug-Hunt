@@ -12,7 +12,15 @@ body {
 .game-box {
     /* grid-row: 2/3;
     grid-column: 2/3; */
-    background-color: rgb(145, 173, 173);
+    background-image: url(./images/skybox.png);
+    background-size: cover;
+}
+
+p {
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
 }
 
 .score {
@@ -48,7 +56,6 @@ body {
 .wheat {
     z-index: 1;
     position: absolute;
-    background-color: rgb(221, 185, 140);
     height: 130px;
     width: 850px;
     top: 470px;
