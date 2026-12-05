@@ -12,7 +12,7 @@ body {
 .game-box {
     /* grid-row: 2/3;
     grid-column: 2/3; */
-    background-image: url(./images/skybox.png);
+    background-image: url(./images/skybox_r.png);
     background-size: cover;
 }
 
