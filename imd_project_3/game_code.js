@@ -8,7 +8,6 @@ let bugImageTypes = [
     "images/fly.gif",
     "images/moth.gif",
 ];
-const bugSplat = ["images/splat.png",];
 let bugWidth = 110;
 let bugHeight = 110;
 let weevilVelocityX = 5;
@@ -35,12 +34,14 @@ let minBugsHidden = 4
 let resetTimer;
 
 window.onload = function() {
-    setTimeout(addBugs, 1000);
+    setTimeout(addBugs);
     setInterval(moveBugs, 1000/60);
 }
 
 function addBugs() {
     for (let i = 0; i < bugCount; i++) {
+    setTimeout(function() {
+        canvas.style.pointerEvents = "auto";
         let bugImageType = bugImageTypes[Math.floor(Math.random()*bugTypesActivate)];
         let bugImage = document.createElement("img");
         bugImage.src = bugImageType;
@@ -50,7 +51,8 @@ function addBugs() {
         bugImage.style.position = "absolute";
         // Bug Shooting
         bugImage.onpointerdown = function() {
-            bugSplatter ();
+            bugSplatter(bug.x, bug.y);
+            canvas.style.pointerEvents = "none";
             if (bug.image.src.includes(bugImageTypes[0])) {
             score += 100;
             } 
@@ -78,10 +80,17 @@ function addBugs() {
             bugs = remainingBugs;
 
         // Respawn Bug Time
-        clearTimeout(resetTimer);
-        setTimeout(function() {
-        addBugs();
-        }, 1000);
+        if (bugsLeft >=1) {
+            clearTimeout(resetTimer);
+            addBugs();
+        }
+        if (bugsLeft <=0) {
+            setTimeout(function() {
+                clearTimeout(resetTimer);
+                addBugs();
+                roundCheck();
+            }, 1000); 
+        }
         } 
         document.body.appendChild(bugImage);
         
@@ -118,6 +127,8 @@ function addBugs() {
         }
         
         bugs.push(bug);
+    }, 1000)
+
     }
 
     bugTimer();
@@ -163,11 +174,19 @@ function moveBugs() {
 }
 
 // Bug Splatter
-function bugSplatter() {
+function bugSplatter(x, y) {
+    let bugSplat = document.createElement("img");
     bugSplat.src = "images/splat.png";
     bugSplat.width = 110;
     bugSplat.height = 110;
-    let bugSplat = document.createElement("img");
+    bugSplat.style.position = "absolute";
+    bugSplat.style.left = x + "px";
+    bugSplat.style.top = y + "px";
+    bugSplat.style.pointerEvents = "none";
+    document.body.appendChild(bugSplat);
+    setTimeout(function() {
+        document.body.removeChild(bugSplat);
+    }, 1000);
 }
 
 // Bug Spawning Position
@@ -198,15 +217,17 @@ function bugTimer() {
             document.getElementById("bullets").innerHTML = bullets;
         }, 1000);
         roundCheck();
+        canvas.style.pointerEvents = "none";
     }, 5000);
 }
 
 // Shooting
 canvas.onpointerdown = function() {
     bullets -= 1;
-    if (bullets <= 0) {
+    if (bullets <= 0 && bugsLeft >=2) {
         clearTimeout(resetTimer);
         clearBugs();
+        canvas.style.pointerEvents = "none";
         setTimeout(function() {
             clearTimeout(resetTimer);
             bugsLeft -= 1;
@@ -214,6 +235,21 @@ canvas.onpointerdown = function() {
             addBugs();
             bullets = 3;
             document.getElementById("bullets").innerHTML = bullets;
+            roundCheck();
+        }, 1000);
+    }
+    if (bullets <= 0 && bugsLeft <=1) {
+        clearTimeout(resetTimer);
+        clearBugs();
+        canvas.style.pointerEvents = "none";
+        setTimeout(function() {
+            clearTimeout(resetTimer);
+            bugsLeft -= 1;
+            document.getElementById("bugsLeft").innerHTML = bugsLeft;
+            roundCheck();
+            setTimeout(function() {
+                addBugs();
+            }, 1000);
         }, 1000);
     }
     document.getElementById("bullets").innerHTML = bullets;
@@ -228,18 +264,16 @@ function clearBugs() {
 
 // Round Mechanic
 
-document.onpointerdown = function() {
-    roundCheck();
-}
-
 function roundCheck() {
     if (bugsLeft <= 0) {
+        canvas.style.pointerEvents = "none";
         if (bugsShot >= minBugs) {
-            alert("yippee");
+            // alert("yippee");
             setTimeout(function() {
                 round += 1;
                 bugsLeft = 10;
                 bugsShot = 0;
+                bullets = 3;
                 minBugsHidden += 0.5;
                 if (Number.isInteger(minBugsHidden)) {
                     minBugs += 1;
@@ -252,6 +286,7 @@ function roundCheck() {
                 document.getElementById("bugsLeft").innerHTML = bugsLeft;
                 document.getElementById("bugsShot").innerHTML = bugsShot;
                 document.getElementById("round").innerHTML = round;
+                document.getElementById("bullets").innerHTML = bullets;
                 document.getElementById("minBugs").innerHTML = minBugs;
             }, 1000);
         } else {
