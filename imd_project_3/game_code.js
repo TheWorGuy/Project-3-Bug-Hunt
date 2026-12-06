@@ -22,6 +22,8 @@ let gameWidth = canvas.width;
 let gameHeight = canvas.height;
 let spawnZone = 110;
 let minSpawnY = gameHeight - spawnZone;
+let bgOpacity = document.getElementById("bgBlue");
+let currentOpacity = 1;
 
 let score = 0
 let bullets = 3
@@ -55,12 +57,27 @@ function addBugs() {
             canvas.style.pointerEvents = "none";
             if (bug.image.src.includes(bugImageTypes[0])) {
             score += 100;
+            document.getElementById("bugValue").textContent = "100";
+            bugValuePosition(bug.x, bug.y);
+            setTimeout(function() {
+                document.getElementById("bugValue").textContent = "";
+            }, 1000)
             } 
             if (bug.image.src.includes(bugImageTypes[1])) {
             score += 200;
+            document.getElementById("bugValue").textContent = "200";
+            bugValuePosition(bug.x, bug.y);
+            setTimeout(function() {
+                document.getElementById("bugValue").textContent = "";
+            }, 1000)
             } 
             if (bug.image.src.includes(bugImageTypes[2])) {
             score += 300;
+            document.getElementById("bugValue").textContent = "300";
+            bugValuePosition(bug.x, bug.y);
+            setTimeout(function() {
+                document.getElementById("bugValue").textContent = "";
+            }, 1000)
             }
             bullets = 3;
             bugsShot += 1;
@@ -173,10 +190,17 @@ function moveBugs() {
     
 }
 
+function bugValuePosition(x, y) {
+    let bugScorePosition = document.getElementById("bugValue");
+    bugScorePosition.style.position = "absolute";
+    bugScorePosition.style.left = x + "px";
+    bugScorePosition.style.top = y + "px";
+}
+
 // Bug Splatter
 function bugSplatter(x, y) {
     let bugSplat = document.createElement("img");
-    bugSplat.src = "images/splat.png";
+    bugSplat.src = "images/splat.gif";
     bugSplat.width = 110;
     bugSplat.height = 110;
     bugSplat.style.position = "absolute";
@@ -263,7 +287,6 @@ function clearBugs() {
 }
 
 // Round Mechanic
-
 function roundCheck() {
     if (bugsLeft <= 0) {
         canvas.style.pointerEvents = "none";
@@ -274,6 +297,8 @@ function roundCheck() {
                 bugsLeft = 10;
                 bugsShot = 0;
                 bullets = 3;
+                currentOpacity = Math.max(0, currentOpacity - 0.1);
+                bgOpacity.style.opacity = currentOpacity;
                 minBugsHidden += 0.5;
                 if (Number.isInteger(minBugsHidden)) {
                     minBugs += 1;
@@ -301,7 +326,8 @@ function roundCheck() {
             flyVelocityX = 7;
             flyVelocityY = 3;
             mothVelocitySpeed = 5;
-            alert("you suck");
+            currentOpacity = 1;
+            bgOpacity.style.opacity = currentOpacity;
             document.getElementById("round").innerHTML = round;
             document.getElementById("score").innerHTML = score;
             document.getElementById("bugsLeft").innerHTML = bugsLeft;

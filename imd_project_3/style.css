@@ -9,11 +9,9 @@ body {
     height: 100vh;
 }
 
-.game-box {
-    /* grid-row: 2/3;
-    grid-column: 2/3; */
-    background-image: url(./images/skybox_r.png);
-    background-size: cover;
+.background {
+    z-index: -1;
+    position: absolute;
 }
 
 p {
@@ -21,11 +19,21 @@ p {
     font-weight: 400;
     font-style: normal;
     font-size: 20px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 .score {
     position: absolute;
     top: 25px;
+}
+
+.bug-value {
+    color: rgb(255, 255, 255);
+    font-size: 40px;
+    margin-left: 40px;
 }
 
 .bullets {
