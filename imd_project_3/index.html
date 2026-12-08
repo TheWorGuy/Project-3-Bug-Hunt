@@ -9,7 +9,9 @@
 </head>
 <body>
     <div class="container">
-        <img src="./images/wheat.png" class="wheat" alt="">
+        <img id="goodWheat" src="./images/wheat.png" class="wheat" alt="">
+        <img id="badWheat" src="./images/eaten_wheat.png" class="wheat bad-wheat" alt="">
+        <img id="crosshair" src="./images/crosshair.png" class="crosshair" alt="">
         <p id="score" class="score">0</p>
         <p id="bugValue" class="bug-value"></p>
         <p id="bullets" class="bullets">3</p>
@@ -18,8 +20,12 @@
         <p id="round" class="round">1</p>
         <p id="minBugs" class="min-bugs">4</p>
         <canvas id="canvas" width="850px" height="600px"></canvas>
-        <img class="background" src="./images/skybox_r.png" width="850px" height="600px" alt="">
+        <img id="bgRed" class="background" src="./images/skybox_r.png" width="850px" height="600px" alt="">
         <img id="bgBlue" class="background" src="./images/skybox_b.png" width="850px" height="600px" alt="">
+        <div id="sign" class="sign">
+            <img src="./images/sign.png" alt="">
+            <p id="signText"></p>
+        </div>
         
         <!-- <div id="mainMenu" class="ui-panel active">
             <h1>Bug Hunting From Outta Space</h1>

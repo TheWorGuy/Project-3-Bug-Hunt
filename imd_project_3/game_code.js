@@ -1,4 +1,3 @@
-
 // Variable Initalizing
 let bugs = [];
 let bugCount = 1;
@@ -17,12 +16,17 @@ let flyVelocityY = 3;
 let mothVelocitySpeed = 5;
 let mothVelocityX = randomVelocity();
 let mothVelocityY = randomVelocity();
+let sign = document.getElementById("sign");
+let goodWheat = document.getElementById("goodWheat");
+let badWheat = document.getElementById("badWheat");
 
 let gameWidth = canvas.width;
 let gameHeight = canvas.height;
 let spawnZone = 110;
 let minSpawnY = gameHeight - spawnZone;
 let bgOpacity = document.getElementById("bgBlue");
+let bgBlueBrightness = document.getElementById("bgBlue");
+let bgRedBrightness = document.getElementById("bgRed");
 let currentOpacity = 1;
 
 let score = 0
@@ -34,10 +38,15 @@ let minBugs = 4
 let minBugsHidden = 4
 
 let resetTimer;
+const cursor = document.getElementById('crosshair');
 
 window.onload = function() {
     setTimeout(addBugs);
     setInterval(moveBugs, 1000/60);
+    // const gameTheme = new Audio('./sounds/game_theme.mp3');
+    // gameTheme.play();
+    // gameTheme.volume = 0.40;
+    // gameTheme.loop = true;
 }
 
 function addBugs() {
@@ -53,6 +62,12 @@ function addBugs() {
         bugImage.style.position = "absolute";
         // Bug Shooting
         bugImage.onpointerdown = function() {
+            const gunShotAudio = new Audio('./sounds/gun_shot.mp3');
+            gunShotAudio.play();
+            gunShotAudio.volume = 0.40;
+            const splatAudio = new Audio('./sounds/splat.mp3');
+            splatAudio.play();
+            splatAudio.volume = 0.30;
             bugSplatter(bug.x, bug.y);
             canvas.style.pointerEvents = "none";
             if (bug.image.src.includes(bugImageTypes[0])) {
@@ -102,12 +117,13 @@ function addBugs() {
             addBugs();
         }
         if (bugsLeft <=0) {
+            roundCheck();
             setTimeout(function() {
                 clearTimeout(resetTimer);
                 addBugs();
-                roundCheck();
             }, 1000); 
         }
+        gunFlash();
         } 
         document.body.appendChild(bugImage);
         
@@ -159,6 +175,13 @@ function addBugs() {
     if (minBugs >= 6) {
         bugTypesActivate = 3;
     }
+}
+
+function signPull() {
+    sign.style.top = "0px";
+    signTimer = setTimeout(function() {
+        sign.style.top = "-170px";
+    }, 1000);
 }
 
 // Bug Movement
@@ -247,6 +270,9 @@ function bugTimer() {
 
 // Shooting
 canvas.onpointerdown = function() {
+    const gunShotAudio = new Audio('./sounds/gun_shot.mp3');
+    gunShotAudio.play();
+    gunShotAudio.volume = 0.40;
     bullets -= 1;
     if (bullets <= 0 && bugsLeft >=2) {
         clearTimeout(resetTimer);
@@ -277,6 +303,7 @@ canvas.onpointerdown = function() {
         }, 1000);
     }
     document.getElementById("bullets").innerHTML = bullets;
+    gunFlash();
 }
 
 function clearBugs() {
@@ -286,12 +313,29 @@ function clearBugs() {
     bugs = [];
 }
 
+function gunFlash() {
+    bgBlueBrightness.style.filter = "brightness(125%)";
+    bgRedBrightness.style.filter = "brightness(125%)";
+    setTimeout(function() {
+        bgBlueBrightness.style.filter = "brightness(100%)";
+        bgRedBrightness.style.filter = "brightness(100%)";
+    }, 50);
+}
+
+document.addEventListener('mousemove', (e) => {
+  cursor.style.left = `${e.clientX}px`;
+  cursor.style.top = `${e.clientY}px`;
+});
+
 // Round Mechanic
 function roundCheck() {
     if (bugsLeft <= 0) {
         canvas.style.pointerEvents = "none";
         if (bugsShot >= minBugs) {
-            // alert("yippee");
+            signPull();
+            document.getElementById("signText").textContent = "Wave " + round + " Complete";
+            signText.style.fontSize = "50px";
+            signText.style.top = "35px";
             setTimeout(function() {
                 round += 1;
                 bugsLeft = 10;
@@ -315,6 +359,13 @@ function roundCheck() {
                 document.getElementById("minBugs").innerHTML = minBugs;
             }, 1000);
         } else {
+            signPull();
+            document.getElementById("signText").textContent = "You survived " + round + " waves, but them damn bugs from outta space ate your crops!";
+            signText.style.fontSize = "30px";
+            signText.style.top = "50px";
+            goodWheat.style.display = "none";
+            badWheat.style.display = "block";
+            setTimeout(function() {
             round = 1;
             score = 0;
             bugsLeft = 10;
@@ -328,11 +379,14 @@ function roundCheck() {
             mothVelocitySpeed = 5;
             currentOpacity = 1;
             bgOpacity.style.opacity = currentOpacity;
+            goodWheat.style.display = "block";
+            badWheat.style.display = "none";
             document.getElementById("round").innerHTML = round;
             document.getElementById("score").innerHTML = score;
             document.getElementById("bugsLeft").innerHTML = bugsLeft;
             document.getElementById("bugsShot").innerHTML = bugsShot;
             document.getElementById("minBugs").innerHTML = minBugs;
+            },1000);
         }
     }
     if (minBugsHidden >= 9) {
