@@ -41,7 +41,8 @@ let resetTimer;
 const cursor = document.getElementById('crosshair');
 
 window.onload = function() {
-    setTimeout(addBugs);
+    // setTimeout(addBugs);
+    addBugs();
     setInterval(moveBugs, 1000/60);
     // const gameTheme = new Audio('./sounds/game_theme.mp3');
     // gameTheme.play();
@@ -118,6 +119,7 @@ function addBugs() {
         }
         if (bugsLeft <=0) {
             roundCheck();
+            clearTimeout(resetTimer);
             setTimeout(function() {
                 clearTimeout(resetTimer);
                 addBugs();
@@ -262,7 +264,7 @@ function bugTimer() {
             addBugs();
             bullets = 3;
             document.getElementById("bullets").innerHTML = bullets;
-        }, 1000);
+        }, 2000);
         roundCheck();
         canvas.style.pointerEvents = "none";
     }, 5000);
@@ -398,7 +400,7 @@ function roundCheck() {
             flyVelocityY = 6;
             mothVelocitySpeed = 15;
         document.getElementById("minBugs").innerHTML = minBugs;
-        }, 1000);
+        }, 2000);
     }
     
 }
