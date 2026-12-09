@@ -18,8 +18,6 @@ body {
     gap: 0px;
 }   
 
-
-
 .gamebox {
     position: relative;
     display: grid;
@@ -31,6 +29,20 @@ body {
     width: 850px;
     height: 600px;
     flex-shrink: 0;
+}
+
+.divider{
+    border: none;             
+    border-top: 2px solid #333; 
+    width: 80%;               
+    margin: 20px auto;
+}
+
+.divider_small{
+    border: none;             
+    border-top: 2px dashed #333; 
+    width: 30%;               
+    margin: 0 auto;
 }
 
 .body-section1{
