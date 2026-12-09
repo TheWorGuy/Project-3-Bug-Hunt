@@ -11,9 +11,9 @@ let bugWidth = 110;
 let bugHeight = 110;
 let weevilVelocityX = 5;
 let weevilVelocityY = 5;
-let flyVelocityX = 7;
-let flyVelocityY = 3;
-let mothVelocitySpeed = 5;
+let flyVelocityX = 9;
+let flyVelocityY = 1;
+let mothVelocitySpeed = 2;
 let mothVelocityX = randomVelocity();
 let mothVelocityY = randomVelocity();
 let sign = document.getElementById("sign");
@@ -121,7 +121,7 @@ function addBugs() {
             setTimeout(function() {
                 clearTimeout(resetTimer);
                 addBugs();
-            }, 1000); 
+            }, 2000); 
         }
         gunFlash();
         } 
@@ -181,7 +181,7 @@ function signPull() {
     sign.style.top = "0px";
     signTimer = setTimeout(function() {
         sign.style.top = "-170px";
-    }, 1000);
+    }, 2000);
 }
 
 // Bug Movement
@@ -248,7 +248,7 @@ function randomDirection() {
 
 // Moth Spawning Velocity
 function randomVelocity() {
-    return Math.floor(Math.random() * 9) + mothVelocitySpeed;
+    return Math.floor(Math.random() * 5) + mothVelocitySpeed;
 }
 
 // Time Limit
@@ -348,16 +348,16 @@ function roundCheck() {
                     minBugs += 1;
                     weevilVelocityX += 2;
                     weevilVelocityY += 2;
-                    flyVelocityX += 2;
+                    flyVelocityX += 3;
                     flyVelocityY += 1;
-                    mothVelocitySpeed += 2;
+                    mothVelocitySpeed += 3;
                 }
                 document.getElementById("bugsLeft").innerHTML = bugsLeft;
                 document.getElementById("bugsShot").innerHTML = bugsShot;
                 document.getElementById("round").innerHTML = round;
                 document.getElementById("bullets").innerHTML = bullets;
                 document.getElementById("minBugs").innerHTML = minBugs;
-            }, 1000);
+            }, 2000);
         } else {
             signPull();
             document.getElementById("signText").textContent = "You survived " + round + " waves, but them damn bugs from outta space ate your crops!";
@@ -386,7 +386,7 @@ function roundCheck() {
             document.getElementById("bugsLeft").innerHTML = bugsLeft;
             document.getElementById("bugsShot").innerHTML = bugsShot;
             document.getElementById("minBugs").innerHTML = minBugs;
-            },1000);
+            }, 2000);
         }
     }
     if (minBugsHidden >= 9) {
@@ -394,8 +394,8 @@ function roundCheck() {
             minBugs = 9;
             weevilVelocityX = 15;
             weevilVelocityY = 15;
-            flyVelocityX = 17;
-            flyVelocityY = 8;
+            flyVelocityX = 24;
+            flyVelocityY = 6;
             mothVelocitySpeed = 15;
         document.getElementById("minBugs").innerHTML = minBugs;
         }, 1000);
