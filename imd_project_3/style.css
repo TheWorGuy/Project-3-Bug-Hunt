@@ -12,11 +12,17 @@ body {
 }
 
 .heading-section{
-
-}
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}   
 
 .body-section1{
-
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
 .gamebox {
@@ -39,7 +45,10 @@ body {
 }
 
 .footing-section{
-
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
 .background {
