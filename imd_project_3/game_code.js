@@ -1,4 +1,6 @@
 // Variable Initalizing
+let gamebox = document.querySelector(".gamebox");
+
 let bugs = [];
 let bugCount = 1;
 let bugTypesActivate = 1;
@@ -102,7 +104,7 @@ function addBugs() {
             document.getElementById("bugsShot").innerHTML = bugsShot;
             document.getElementById("bugsLeft").innerHTML = bugsLeft;
             document.getElementById("bullets").innerHTML = bullets;
-            document.body.removeChild(this);
+            gamebox.removeChild(this);
             let remainingBugs = [];
             for (let i = 0; i < bugs.length; i++) {
                 if (bugs[i].image != this) {
@@ -125,7 +127,7 @@ function addBugs() {
         }
         gunFlash();
         } 
-        document.body.appendChild(bugImage);
+        gamebox.appendChild(bugImage);
         
         // Bug Spawning Position
         let bug = {
@@ -230,9 +232,9 @@ function bugSplatter(x, y) {
     bugSplat.style.left = x + "px";
     bugSplat.style.top = y + "px";
     bugSplat.style.pointerEvents = "none";
-    document.body.appendChild(bugSplat);
+    gamebox.appendChild(bugSplat);
     setTimeout(function() {
-        document.body.removeChild(bugSplat);
+        gamebox.removeChild(bugSplat);
     }, 1000);
 }
 
@@ -308,7 +310,7 @@ canvas.onpointerdown = function() {
 
 function clearBugs() {
     for (let i = 0; i < bugs.length; i++) {
-        document.body.removeChild(bugs[i].image);
+        gamebox.removeChild(bugs[i].image);
     }
     bugs = [];
 }
