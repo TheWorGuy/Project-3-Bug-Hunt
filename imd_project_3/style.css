@@ -241,13 +241,6 @@ body {
     left: 155px;
 }
 
-/* .ui-panel {
-    position: absolute;
-    background: rgb(179, 79, 179);
-    z-index: 5;
-    display: none;
+.restart-button {
+    
 }
-
-.ui-panel.active {
-    display: block; */
-/* } */
