@@ -39,6 +39,7 @@ body {
 
     border: 8px solid #111;
     border-radius: 8px;
+    /* display: none; */
 }
 
 .divider{
@@ -302,7 +303,13 @@ body {
 }
 
 .restart-button {
-    
+    width: 400px;
+    align-self: center;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 5;
+    display: none;
 }
 
 .pregamebox {
@@ -325,15 +332,3 @@ body {
     left: 80px;
     top: 450px;
 }
-
-
-/* .ui-panel {
-    position: absolute;
-    background: rgb(179, 79, 179);
-    z-index: 5;
-    display: none;
-}
-
-.ui-panel.active {
-    display: block; */
-/* } */
