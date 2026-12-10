@@ -43,7 +43,8 @@ let resetTimer;
 const cursor = document.getElementById('crosshair');
 
 window.onload = function() {
-    setTimeout(addBugs);
+    // setTimeout(addBugs);
+    addBugs();
     setInterval(moveBugs, 1000/60);
     // const gameTheme = new Audio('./sounds/game_theme.mp3');
     // gameTheme.play();
@@ -121,6 +122,7 @@ function addBugs() {
         }
         if (bugsLeft <=0) {
             roundCheck();
+            clearTimeout(resetTimer);
             setTimeout(function() {
                 clearTimeout(resetTimer);
                 addBugs();
@@ -207,7 +209,7 @@ function moveBugs() {
             mothVelocityX = raandomVelocity();
         }
         bug.image.style.top = String(bug.y) + "px";
-        if (bug.y < 0 || bug.y + bugHeight > gameHeight) {
+         if (!bug.escaping && (bug.y < 0 || bug.y + bugHeight > gameHeight)) {
             bug.y -= bug.velocityY;
             bug.velocityY *= -1;
             mothVelocityY = randomVelocity();
@@ -221,6 +223,15 @@ function bugValuePosition(x, y) {
     bugScorePosition.style.position = "absolute";
     bugScorePosition.style.left = x + "px";
     bugScorePosition.style.top = y + "px";
+}
+
+function bugEscape() {
+    for (let i = 0; i < bugs.length; i++) {
+        bugs[i].escaping = true;
+        bugs[i].velocityX = 0;
+        bugs[i].velocityY = 15;
+        bugs[i].image.style.pointerEvents = "none";
+    }
 }
 
 // Bug Splatter
@@ -258,14 +269,14 @@ function randomVelocity() {
 function bugTimer() {
     clearTimeout(resetTimer);
     resetTimer = setTimeout(function() {
-        clearBugs();
+        bugEscape();
         bugsLeft -= 1;
         document.getElementById("bugsLeft").innerHTML = bugsLeft;
         resetTimer = setTimeout(function() {
             addBugs();
             bullets = 3;
             document.getElementById("bullets").innerHTML = bullets;
-        }, 1000);
+        }, 2000);
         roundCheck();
         canvas.style.pointerEvents = "none";
     }, 5000);
@@ -279,7 +290,7 @@ canvas.onpointerdown = function() {
     bullets -= 1;
     if (bullets <= 0 && bugsLeft >=2) {
         clearTimeout(resetTimer);
-        clearBugs();
+        bugEscape();
         canvas.style.pointerEvents = "none";
         setTimeout(function() {
             clearTimeout(resetTimer);
@@ -293,7 +304,7 @@ canvas.onpointerdown = function() {
     }
     if (bullets <= 0 && bugsLeft <=1) {
         clearTimeout(resetTimer);
-        clearBugs();
+        bugEscape();
         canvas.style.pointerEvents = "none";
         setTimeout(function() {
             clearTimeout(resetTimer);
@@ -401,7 +412,7 @@ function roundCheck() {
             flyVelocityY = 6;
             mothVelocitySpeed = 15;
         document.getElementById("minBugs").innerHTML = minBugs;
-        }, 1000);
+        }, 2000);
     }
     
 }
