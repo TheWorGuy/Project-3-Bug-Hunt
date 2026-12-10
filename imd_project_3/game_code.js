@@ -208,7 +208,7 @@ function moveBugs() {
             mothVelocityX = randomVelocity();
         }
         bug.image.style.top = String(bug.y) + "px";
-        if (bug.y < 0 || bug.y + bugHeight > gameHeight) {
+         if (!bug.escaping && (bug.y < 0 || bug.y + bugHeight > gameHeight)) {
             bug.y -= bug.velocityY;
             bug.velocityY *= -1;
             mothVelocityY = randomVelocity();
@@ -222,6 +222,15 @@ function bugValuePosition(x, y) {
     bugScorePosition.style.position = "absolute";
     bugScorePosition.style.left = x + "px";
     bugScorePosition.style.top = y + "px";
+}
+
+function bugEscape() {
+    for (let i = 0; i < bugs.length; i++) {
+        bugs[i].escaping = true;
+        bugs[i].velocityX = 0;
+        bugs[i].velocityY = 15;
+        bugs[i].image.style.pointerEvents = "none";
+    }
 }
 
 // Bug Splatter
@@ -259,7 +268,7 @@ function randomVelocity() {
 function bugTimer() {
     clearTimeout(resetTimer);
     resetTimer = setTimeout(function() {
-        clearBugs();
+        bugEscape();
         bugsLeft -= 1;
         document.getElementById("bugsLeft").innerHTML = bugsLeft;
         resetTimer = setTimeout(function() {
@@ -280,7 +289,7 @@ canvas.onpointerdown = function() {
     bullets -= 1;
     if (bullets <= 0 && bugsLeft >=2) {
         clearTimeout(resetTimer);
-        clearBugs();
+        bugEscape();
         canvas.style.pointerEvents = "none";
         setTimeout(function() {
             clearTimeout(resetTimer);
@@ -294,7 +303,7 @@ canvas.onpointerdown = function() {
     }
     if (bullets <= 0 && bugsLeft <=1) {
         clearTimeout(resetTimer);
-        clearBugs();
+        bugEscape();
         canvas.style.pointerEvents = "none";
         setTimeout(function() {
             clearTimeout(resetTimer);
