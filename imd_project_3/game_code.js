@@ -55,6 +55,11 @@ function startGame() {
 
     addBugs();
     setInterval(moveBugs, 1000/60);
+
+    const gameTheme = new Audio('./sounds/game_theme.mp3');
+    gameTheme.play();
+    gameTheme.volume = 0.40;
+    gameTheme.loop = true;
 }
 
 function addBugs() {
@@ -431,15 +436,3 @@ restartButton.onpointerdown = function() {
             document.getElementById("bugsShot").innerHTML = bugsShot;
             document.getElementById("minBugs").innerHTML = minBugs;
 }
-
-// setupUI() {
-//     document.getElementById("playBtn").onclick = () => this.startGame();
-// }
-
-// hideAllPanels() {
-//     document.querySelectorAll(".ui-panel").forEach(p => p.classList.remove("active"));
-// }
-
-// startGame() {
-//     this.hideAllPanels();
-// }

@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    cursor: auto;
+    cursor: none;
 }
 
 .WEBSITE_CONTAINER {
@@ -9,7 +9,6 @@ body {
     align-items: center;
     gap: 0px;
     width: 100%;
-    cursor: auto;
 }
 
 .heading-section {
@@ -124,7 +123,6 @@ body {
     text-decoration: none;
     display: inline-block;
     font-size: 16px;
-    cursor: none;
 
     font-family: "Jersey 10", sans-serif;
     font-weight: 400;
@@ -146,7 +144,6 @@ body {
     text-decoration: none;
     display: inline-block;
     font-size: 16px;
-    cursor: auto;
 
     font-family: "Jersey 10", sans-serif;
     font-weight: 400;
@@ -199,16 +196,6 @@ body {
     user-select: none;
 }
 
-.score,
-.bug-value,
-.bullets,
-.bugs-shot,
-.bugs-left,
-.round,
-.min-bugs {
-    z-index: 2;
-}
-
 .bug-value {
     color: rgb(255, 255, 255);
     font-size: 40px;
@@ -243,7 +230,7 @@ body {
 }
 
 .round {
-    left: 31px;
+    left: 30px;
 }
 
 .min-bugs {
@@ -277,13 +264,6 @@ body {
     transform: translate(-50%, -50%);
 }
 
-.gamebox,
-.pregamebox,
-.gamebox *,
-.pregamebox * {
-    cursor: none;
-}
-
 .sign {
     position: absolute;
     top: -170px;
@@ -312,12 +292,11 @@ body {
 }
 
 .restart-button {
+    z-index: 10;
+    position: absolute;
     width: 400px;
-    align-self: center;
-    margin-top: 50px;
-    margin-left: auto;
-    margin-right: auto;
-    z-index: 5;
+    top: 250px;
+    left: 225px;
     display: none;
 }
 
