@@ -42,13 +42,19 @@ let minBugsHidden = 4
 let resetTimer;
 const cursor = document.getElementById('crosshair');
 
-window.onload = function() {
+let gameStarted = false;
+
+function startGame() {
+
+    // Prevent the game from starting multiple times
+    if (gameStarted) {
+        return;
+    }
+
+    gameStarted = true;
+
     addBugs();
     setInterval(moveBugs, 1000/60);
-    // const gameTheme = new Audio('./sounds/game_theme.mp3');
-    // gameTheme.play();
-    // gameTheme.volume = 0.40;
-    // gameTheme.loop = true;
 }
 
 function addBugs() {
