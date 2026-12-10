@@ -5,9 +5,9 @@ let bugs = [];
 let bugCount = 1;
 let bugTypesActivate = 1;
 let bugImageTypes = [
-    "images/weevil.gif",
-    "images/fly.gif",
-    "images/moth.gif",
+    "./images/weevil.gif",
+    "./images/fly.gif",
+    "./images/moth.gif",
 ];
 let bugWidth = 110;
 let bugHeight = 110;
