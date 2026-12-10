@@ -62,6 +62,7 @@ function addBugs() {
         bugImage.height = bugHeight;
         bugImage.draggable = false;
         bugImage.style.position = "absolute";
+        bugImage.style.zIndex = "2";
         // Bug Shooting
         bugImage.onpointerdown = function() {
             const gunShotAudio = new Audio('./sounds/gun_shot.mp3');
@@ -203,7 +204,7 @@ function moveBugs() {
             } else {
                 bug.image.style.transform = "scaleX(-1)"
             }
-            mothVelocityX = randomVelocity();
+            mothVelocityX = raandomVelocity();
         }
         bug.image.style.top = String(bug.y) + "px";
         if (bug.y < 0 || bug.y + bugHeight > gameHeight) {

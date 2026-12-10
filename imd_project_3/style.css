@@ -17,6 +17,9 @@ body {
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     width: 95%;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .gamebox {
@@ -29,6 +32,9 @@ body {
 
     width: 850px;
     height: 600px;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
     flex-shrink: 0;
 
     border: 8px solid #111;
@@ -40,6 +46,9 @@ body {
     border-top: 2px solid #333; 
     width: 80%;               
     margin: 20px auto;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .divider_small{
@@ -47,6 +56,9 @@ body {
     border-top: 2px dashed #333; 
     width: 30%;               
     margin: 0 auto;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .body-section1{
@@ -54,6 +66,9 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 0px;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .body-section2 {
@@ -61,6 +76,19 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 0px;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.body-section3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .footing-section{
@@ -70,6 +98,9 @@ body {
     gap: 0px;
 
     margin-top: 10%;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .center {
@@ -127,8 +158,20 @@ body {
 }
 
 .background {
-    z-index: -1;
     position: absolute;
+    top: 0;
+    left: 0;
+    width: 850px;
+    height: 600px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
 }
 
 h1, h2, h3{
@@ -149,6 +192,16 @@ body {
 .score {
     position: absolute;
     top: 25px;
+}
+
+.score,
+.bug-value,
+.bullets,
+.bugs-shot,
+.bugs-left,
+.round,
+.min-bugs {
+    z-index: 2;
 }
 
 .bug-value {
@@ -183,7 +236,7 @@ body {
 }
 
 .wheat {
-    z-index: 1;
+    z-index: 3;
     position: absolute;
     height: 130px;
     width: 850px;
@@ -203,6 +256,13 @@ body {
     pointer-events: none;
     z-index: 100;
     transform: translate(-50%, -50%);
+}
+
+.gamebox,
+.pregamebox,
+.gamebox *,
+.pregamebox * {
+    cursor: none;
 }
 
 .sign {
@@ -231,6 +291,25 @@ body {
     top: 35px;
     left: 155px;
 }
+
+.pregamebox {
+    width: 850px;
+    height: 600px;
+    background-color: green;
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+}
+
+#player {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    object-fit: contain;
+    left: 100px;
+    top: 100px;
+}
+
 
 /* .ui-panel {
     position: absolute;
