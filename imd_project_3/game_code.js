@@ -370,6 +370,7 @@ function roundCheck() {
                 document.getElementById("round").innerHTML = round;
                 document.getElementById("bullets").innerHTML = bullets;
                 document.getElementById("minBugs").innerHTML = minBugs;
+                addBugs();
             }, 2000);
         } else {
             document.getElementById("signText").textContent = "You survived " + round + " waves, but them damn bugs from outta space ate your crops!";
