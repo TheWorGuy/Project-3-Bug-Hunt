@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bug-Hunt</title>
+    <title>O'Bugger!</title>
     <link rel="stylesheet" href="./style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet"> <!--Body Text-->
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet"> <!--Headers-->
 </head>
 <body>
     <div class="container">
@@ -36,6 +37,93 @@
         </div>
     </div>
 
+<body style="background-color: aliceblue;">
+
+    
+
+    <!--CONTAINS ALL PROPERITES OF THE WEBSITE-->
+    <div class="WEBSITE_CONTAINER">
+
+        <!--TOP PART OF THE WEBSITE THAT SHOWS DIFFERENT PAGE OPTIONS AND WHATNOT SUCH AS HOME, ABOUT, ETC-->
+            <div class="heading-section">
+                <div class="center" style="text-align: center;">
+                    <p style="font-size: 32px;">O'Bugger!</p>
+                </div>
+
+                <div class="right-side" style="text-align: right;">
+                    <a href="./credits.html">
+                    <button class="ButtonDesign">Credits</button>
+                    </a>
+                </div>
+
+            </div>
+
+        <hr class="divider">
+        
+        <!--THE GAME'S BOX IN THE WEBSITE!!!-->
+        <div class="gamebox">
+            <img id="goodWheat" src="./images/wheat.png" class="wheat" alt="">
+            <img id="badWheat" src="./images/eaten_wheat.png" class="wheat bad-wheat" alt="">
+            <img id="crosshair" src="./images/crosshair.png" class="crosshair" alt="">
+            <p id="score" class="score">0</p>
+            <p id="bugValue" class="bug-value"></p>
+            <p id="bullets" class="bullets">3</p>
+            <p id="bugsShot" class="bugs-shot">0</p>
+            <p id="bugsLeft" class="bugs-left">10</p>
+            <p id="round" class="round">1</p>
+            <p id="minBugs" class="min-bugs">4</p>
+            <canvas id="canvas" width="850" height="600"></canvas>
+            <img id="bgRed" class="background" src="./images/skybox_r.png" width="850px" height="600px" alt="">
+            <img id="bgBlue" class="background" src="./images/skybox_b.png" width="850px" height="600px" alt="">
+            <div id="sign" class="sign">
+                <img src="./images/sign.png" alt="">
+                <p id="signText"></p>
+            </div>
+            
+            <!-- <div id="mainMenu" class="ui-panel active">
+                <h1>Bug Hunting From Outta Space</h1>
+                <button id="playBtn">Play</button>
+                <div>Shoot dem damn bugs FROM OUTTA SPACE!</div>
+            </div> -->
+        </div>
+
+        <hr class="divider">
+
+        <!--TITLE OF THE GAME ABOVE THE GAMEBOX-->
+        <div class="body-section1">
+            <h1>O'Bugger!</h1>
+        </div>
+
+        <hr class="divider_small">
+
+        <!--Description of the game will be placed here-->
+        <div class="body-section2" style="width:500px; border: none;">
+
+            <p>
+                Grab your rifle and defend your crops against ravenous alien bugs in this arcade-style shooter game! 
+                Move from acre to acre of your farmlands shooting down hordes of flying insects. Make them think twice about eating your produce!
+            </p>
+            <p style="width:360px;">This game is a reimagined version of Duck Hunt for the IMD1000A Project 3 final.</p>
+        </div>
+
+        <div class="body-section3" style="width:500px; border:none;">
+            <h3>Instructions</h3>
+            <p>
+                WASD - Character Movement (Pre-Game) <br>
+                Mouse Click - Shoot
+            </p>
+        </div>
+
+        <hr class="divider_small">
+
+        <!--Website footer with fictional trademark and whatnot-->
+        <div class="footing-section">
+            <p>COPYRIGHT TotallyNotBugAliens Studios 2026</p>
+        </div>
+
+    </div>
+    
     <script src="game_code.js"></script>
 </body>
+
 </html>
