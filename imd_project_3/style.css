@@ -315,7 +315,10 @@ body {
 .pregamebox {
     width: 850px;
     height: 600px;
-    background-color: green;
+    background-image: url("./images/Farmlands.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     position: relative;
     margin: auto;
     overflow: hidden;
@@ -326,6 +329,6 @@ body {
     height: 100px;
     position: absolute;
     object-fit: contain;
-    left: 100px;
-    top: 100px;
+    left: 80px;
+    top: 450px;
 }
