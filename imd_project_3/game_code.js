@@ -42,7 +42,7 @@ let minBugsHidden = 4
 let resetTimer;
 const cursor = document.getElementById('crosshair');
 
-function startGame() {
+window.onload = function() {
     addBugs();
     setInterval(moveBugs, 1000/60);
     // const gameTheme = new Audio('./sounds/game_theme.mp3');
@@ -122,10 +122,6 @@ function addBugs() {
         if (bugsLeft <=0) {
             roundCheck();
             clearTimeout(resetTimer);
-            setTimeout(function() {
-                clearTimeout(resetTimer);
-                addBugs();
-            }, 2000); 
         }
         gunFlash();
         } 
@@ -187,6 +183,11 @@ function signPull() {
         sign.style.top = "-170px";
     }, 2000);
 }
+
+function signOverPull() {
+    sign.style.top = "0px";
+}
+
 
 // Bug Movement
 function moveBugs() {
@@ -271,11 +272,13 @@ function bugTimer() {
         bugEscape();
         bugsLeft -= 1;
         document.getElementById("bugsLeft").innerHTML = bugsLeft;
-        resetTimer = setTimeout(function() {
+        if (bugsLeft >=2) {
+            resetTimer = setTimeout(function() {
             addBugs();
             bullets = 3;
             document.getElementById("bullets").innerHTML = bullets;
         }, 2000);
+        }
         roundCheck();
         canvas.style.pointerEvents = "none";
     }, 5000);
@@ -310,9 +313,6 @@ canvas.onpointerdown = function() {
             bugsLeft -= 1;
             document.getElementById("bugsLeft").innerHTML = bugsLeft;
             roundCheck();
-            setTimeout(function() {
-                addBugs();
-            }, 1000);
         }, 1000);
     }
     document.getElementById("bullets").innerHTML = bullets;
@@ -372,13 +372,37 @@ function roundCheck() {
                 document.getElementById("minBugs").innerHTML = minBugs;
             }, 2000);
         } else {
-            signPull();
             document.getElementById("signText").textContent = "You survived " + round + " waves, but them damn bugs from outta space ate your crops!";
             signText.style.fontSize = "30px";
             signText.style.top = "50px";
+            signOverPull();
+            restartActive();
+        }
+    }
+    if (minBugsHidden >= 9) {
+        setTimeout(function() {
+            minBugs = 9;
+            weevilVelocityX = 15;
+            weevilVelocityY = 15;
+            flyVelocityX = 24;
+            flyVelocityY = 6;
+            mothVelocitySpeed = 15;
+        document.getElementById("minBugs").innerHTML = minBugs;
+        }, 2000);
+    }
+    
+}
+
+function restartActive () {
+    restartButton.style.display = "block";
+}
+
+restartButton.onpointerdown = function() {
+            addBugs();
+            sign.style.top = "-170px";
             goodWheat.style.display = "none";
             badWheat.style.display = "block";
-            setTimeout(function() {
+            restartButton.style.display = "none";
             round = 1;
             score = 0;
             bugsLeft = 10;
@@ -399,21 +423,6 @@ function roundCheck() {
             document.getElementById("bugsLeft").innerHTML = bugsLeft;
             document.getElementById("bugsShot").innerHTML = bugsShot;
             document.getElementById("minBugs").innerHTML = minBugs;
-            }, 2000);
-        }
-    }
-    if (minBugsHidden >= 9) {
-        setTimeout(function() {
-            minBugs = 9;
-            weevilVelocityX = 15;
-            weevilVelocityY = 15;
-            flyVelocityX = 24;
-            flyVelocityY = 6;
-            mothVelocitySpeed = 15;
-        document.getElementById("minBugs").innerHTML = minBugs;
-        }, 2000);
-    }
-    
 }
 
 // setupUI() {
