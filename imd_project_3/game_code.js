@@ -42,8 +42,7 @@ let minBugsHidden = 4
 let resetTimer;
 const cursor = document.getElementById('crosshair');
 
-window.onload = function() {
-    // setTimeout(addBugs);
+function startGame() {
     addBugs();
     setInterval(moveBugs, 1000/60);
     // const gameTheme = new Audio('./sounds/game_theme.mp3');
@@ -206,7 +205,7 @@ function moveBugs() {
             } else {
                 bug.image.style.transform = "scaleX(-1)"
             }
-            mothVelocityX = raandomVelocity();
+            mothVelocityX = randomVelocity();
         }
         bug.image.style.top = String(bug.y) + "px";
          if (!bug.escaping && (bug.y < 0 || bug.y + bugHeight > gameHeight)) {

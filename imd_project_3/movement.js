@@ -37,6 +37,9 @@ document.addEventListener("keydown", function(event) {
 
         document.querySelector(".gamebox").style.display = "block";
 
+        startGame();
+
     }
 
 });
+
