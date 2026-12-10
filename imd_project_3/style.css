@@ -199,11 +199,6 @@ body {
     user-select: none;
 }
 
-.score {
-    position: absolute;
-    top: 25px;
-}
-
 .score,
 .bug-value,
 .bullets,
@@ -220,29 +215,43 @@ body {
     margin-left: 40px;
 }
 
-.bullets {
+.ui {
+    z-index: 5;
     position: absolute;
-    top: 50px;
+    width: 400px;
+    bottom: 10px;
+    left: 10px;
+}
+
+.ui-text {
+    color: rgb(255, 255, 255);
+    z-index: 7;
+    position: absolute;
+    bottom: 6.1px;
+}
+
+.bullets {
+    left: 167px;
 }
 
 .bugs-shot {
-    position: absolute;
-    top: 75px;
+    left: 234px;
 }
 
 .bugs-left {
-    position: absolute;
-    top: 100px;
+    left: 304.5px;
 }
 
 .round {
-    position: absolute;
-    top: 0px;
+    left: 31px;
 }
 
 .min-bugs {
-    position: absolute;
-    top: 125px;
+    left: 375px;
+}
+
+.score {
+    left: 70px;
 }
 
 .wheat {
