@@ -9,7 +9,7 @@ body {
     align-items: center;
     gap: 0px;
     width: 100%;
-    cursor: none;
+    cursor: auto;
 }
 
 .heading-section {
