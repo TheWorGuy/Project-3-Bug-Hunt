@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'Bugger!</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet"> <!--Body Text-->
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet"> <!--Headers-->
+</head>
+<body style="background-color: aliceblue;">
+
+    <img id="crosshair" src="./images/crosshair.png" class="crosshair" alt="">
+
+    <!--CONTAINS ALL PROPERITES OF THE WEBSITE-->
+    <div class="WEBSITE_CONTAINER">
+
+        <!--TOP PART OF THE WEBSITE THAT SHOWS DIFFERENT PAGE OPTIONS AND WHATNOT SUCH AS HOME, ABOUT, ETC-->
+            <div class="heading-section">
+                <div class="center" style="text-align: center;">
+                    <img src="./images/GameTitle.png" width = 200; alt="O'Bugger!">
+                </div>
+
+                <div class="right-side" style="text-align: right;">
+                    <a href="./credits.html">
+                    <button class="ButtonDesign">Credits</button>
+                    </a>
+                </div>
+
+            </div>
+
+        <hr class="divider">
+        
+        <div id="pregame-screen" class="pregamebox">
+
+            <img id="player" src="./images/PlayerObject.png" alt="Player"></div>
+
+        </div>
+
+        <!--THE GAME'S BOX IN THE WEBSITE!!!-->
+        <div class="gamebox">
+            <img id="goodWheat" src="./images/wheat.png" class="wheat" alt="">
+            <img id="badWheat" src="./images/eaten_wheat.png" class="wheat bad-wheat" alt="">
+            <img src="./images/ui.png" class="ui" alt="">
+            <p id="score" class="score ui-text">0</p>
+            <p id="bugValue" class="bug-value ui-text"></p>
+            <p id="bullets" class="bullets ui-text">3</p>
+            <p id="bugsShot" class="bugs-shot ui-text">0</p>
+            <p id="bugsLeft" class="bugs-left ui-text">10</p>
+            <p id="round" class="round ui-text">1</p>
+            <p id="minBugs" class="min-bugs ui-text">4</p>
+            <img id="bgRed" class="background" src="./images/skybox_r.png" width="850px" height="600px" alt="">
+            <img id="bgBlue" class="background" src="./images/skybox_b.png" width="850px" height="600px" alt="">
+            <canvas id="canvas" width="850" height="600"></canvas>
+            <div id="sign" class="sign">
+                <img src="./images/sign.png" alt="">
+                <p id="signText"></p>
+            </div>
+            <img id="restartButton" src="./images/restart_button.png" class="restart-button" alt="">
+        </div>
+
+        <hr class="divider">
+
+        <!--TITLE OF THE GAME ABOVE THE GAMEBOX-->
+        <div class="body-section1">
+            <h1>O'Bugger!</h1>
+        </div>
+
+        <hr class="divider_small">
+
+        <!--Description of the game will be placed here-->
+        <div class="body-section2" style="width:500px; border: none;">
+
+            <p>
+                Grab your rifle and defend your crops against ravenous alien bugs in this arcade-style shooter game! 
+                Move from acre to acre of your farmlands shooting down hordes of flying insects. Make them think twice about eating your produce!
+            </p>
+            <p style="width:360px;">This game is a reimagined version of Duck Hunt for the IMD1000A Project 3 final.</p>
+        </div>
+
+        <div class="body-section3" style="width:500px; border:none;">
+            <h3>Instructions</h3>
+            <p>
+                Move to the right side of the screen with (Pre-Game). <br>
+                Shoot the bug with Mouse Click. <br><br>
+                You only have 3 bullets to kill each bug. <br>
+                After you've killed of missed 10 bugs, you'll move on to the <br> next wave if youve killed the minimum amount of bugs.<br>
+                The bugs get quicker every round and you need <br>
+                to kill more and more to proceed.
+            </p>
+            <img src="./images/screenshot_1.png" alt="">
+            <img src="./images/screenshot_2.png" alt="">
+            <p>Can you beat the Devs score?</p>
+            <video width="850" controls>
+                <source src="./game_video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <hr class="divider_small">
+
+        <!--Website footer with fictional trademark and whatnot-->
+        <div class="footing-section">
+            <p>COPYRIGHT TotallyNotBugAliens Studios 2026</p>
+        </div>
+
+    </div>
+    
+    <script src="movement.js"></script>
+    <script src="game_code.js"></script>
+</body>
+
+</html>
